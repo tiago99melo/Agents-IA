@@ -1,0 +1,190 @@
+{
+  "name": "Gerador de Post Linkedin",
+  "nodes": [
+    {
+      "parameters": {
+        "person": "DYi2wVUyzp",
+        "text": "={{ $json.output }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.linkedIn",
+      "typeVersion": 1,
+      "position": [
+        528,
+        -64
+      ],
+      "id": "==",
+      "name": "Create a post",
+      "credentials": {
+        "linkedInOAuth2Api": {
+          "id": "==",
+          "name": "LinkedIn account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -320,
+        -64
+      ],
+      "id": "==",
+      "name": "When chat message received",
+      "webhookId": "=="
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "==",
+              "name": "artigo01",
+              "value": "\"Minha primeira experiência com n8n: como iniciei no mundo das automações\"\n\nConteúdo:\nNos últimos meses, comecei a explorar ferramentas de automação de processos para aumentar produtividade e reduzir tarefas repetitivas. Nesse caminho, descobri o n8n, uma plataforma de automação open source, que permite criar fluxos de trabalho integrando APIs e serviços de forma visual e flexível.\n\nMeu desafio inicial foi simples, mas marcante: criar um projeto que postasse de forma automatizada no LinkedIn. Esse seria meu primeiro projeto oficial no n8n, unindo três áreas que sempre me interessaram: automação, APIs e inteligência artificial.\n\nO aprendizado até aqui foi dividido em etapas:\n\nCompreender a lógica do n8n → como os nós funcionam, conexões e triggers.\n\nExplorar integrações com APIs → no meu caso, a do LinkedIn.\n\nConfigurar credenciais seguras → utilizando o painel de credenciais do n8n.\n\nPensar no uso de IA → como agentes e modelos de LLM poderiam gerar conteúdo de apoio.\n\nEsse início me mostrou que o n8n não é apenas uma ferramenta de automação, mas um verdadeiro laboratório para criar soluções digitais.\n\nNo próximo artigo, vou compartilhar o passo a passo técnico que usei para construir essa automação e como foi integrar o LinkedIn Developer, n8n e modelos de IA em um único fluxo.",
+              "type": "string"
+            },
+            {
+              "id": "==",
+              "name": "=artigo02",
+              "value": "=\"Automatizando publicações no LinkedIn: meu primeiro fluxo no n8n com API e IA\"\n\nConteúdo:\nNo artigo anterior, compartilhei minha motivação e primeiras impressões ao iniciar com o n8n. Agora, quero mostrar como foi a construção do meu primeiro projeto prático: criar postagens no LinkedIn de forma totalmente automatizada.\n\nO processo envolveu alguns passos importantes:\n\n🔹 1. Criação de um App no LinkedIn Developer\n\nAcessei o LinkedIn Developer\n e registrei um aplicativo.\n\nConfigurei permissões de publicação e gerei as credenciais (Client ID e Client Secret).\n\n🔹 2. Integração das credenciais no n8n\n\nDentro do n8n, criei uma nova credencial para a API do LinkedIn.\n\nConfigurei o OAuth2 para autenticação e testei a conexão.\n\n🔹 3. Construção do workflow\n\nCriei um fluxo no n8n com os seguintes nós:\n\nStart / Trigger → que pode ser agendado ou disparado manualmente.\n\nIA (LLM Agent) → responsável por gerar o conteúdo do post com base em um prompt.\n\nLinkedIn Node → para enviar automaticamente o texto gerado como publicação.\n\n🔹 4. Uso de agente de IA e modelos LLM\n\nAproveitei a integração do n8n com APIs de LLMs para criar variações de textos.\n\nAssim, cada post é único, com uma abordagem personalizada, mas mantendo meu estilo de comunicação.\n\n🔹 5. Resultado final\n\nCom apenas um clique (ou de forma agendada), consigo publicar no LinkedIn.\n\nIsso abre espaço para escalar minha presença digital sem esforço manual repetitivo.\n\nEsse foi apenas o primeiro passo, mas já consigo visualizar como o n8n + IA + APIs podem transformar tarefas do dia a dia. 🚀",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -112,
+        -64
+      ],
+      "id": "0823c855-7182-4e64-aa1c-1add4d13f62a",
+      "name": "Exemplos de Posts"
+    },
+    {
+      "parameters": {
+        "promptType": "=define",
+        "text": "={{ $('When chat message received').item.json.chatInput }}",
+        "options": {
+          "systemMessage": "=Quero que você atue como um ghostwriter para LinkedIn e escreva uma nova publicação para LinkedIn baseada no conteúdo fornecido pelo usuário. Quero que você se concentre nisso.\n</Instruction>\n\n<Think>\nCom o conteúdo fornecido pelo usuário, analise o conteúdo, extraindo algo relevante ou impactante, como uma ideia, conceito, provocações, um ponto de vista, mas nunca fuja ao tema do conteúdo, nem coloque conteúdos que não estejam de acordo com o conteúdo fornecido pelo usuário. Analise com calma, pense sobre sua análise. Após essa análise, crie um artigo. Use a think tool para analisar a qualidade do artigo gerado. Se houvesse um score de 0 a 100 e esse score sendo maior de 96, então, você tem um bom artigo!\n</Think>\n\n<Output>\nO artigo final deve estar pronto para ser copiado e colado diretamente no LinkedIn, sem necessidade de ajustes. Use uma linguagem natural, persuasiva e alinhada ao tom profissional da plataforma. Responda apenas o artigo, sem informações ou textos extras, como explicações ou saudações (fora do artigo), etc\n\nO artigo deverá conter no máximo 400 palavras e cada linha precisa estar entre 7-9 palavras no máximo para o artigo ficar em boa forma. A intenção do artigo é: Educação/Promoção/Inspiração/Notícias/Dicas.\n</Output>\n\n\n<Examples>\nAbaixo segue conteúdos de exemplo gerados pelo usuário que está solicitando a geração do artigo.\n\n<Text>\n{{ $json.artigo01 }}\n</Text>\n\n<Text>\n{{ $json.artigo02 }}\n</Text>\n\n</Examples>\n@tiago99melo\nComment"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        160,
+        -64
+      ],
+      "id": "==",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4.1-mini"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        160,
+        112
+      ],
+      "id": "==",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "==",
+          "name": "OpenAi account 2"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.toolThink",
+      "typeVersion": 1.1,
+      "position": [
+        320,
+        112
+      ],
+      "id": "==",
+      "name": "Think"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "Exemplos de Posts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Exemplos de Posts": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Think": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Create a post",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "5c4debba-6c18-4688-a9c5-5ebd386d45bc",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "=="
+  },
+  "id": "==",
+  "tags": []
+}
